@@ -3,49 +3,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { BLOSSOM, CHANNELS, HEIGHT_MAX, HEIGHT_RAMP, KIND_COLORS, LOCATION, SPIN_HZ, VOXEL_SIZE } from "./constants";
+import { CHANNELS, KIND_COLORS, LOCATION, SPIN_HZ, VOXEL_SIZE } from "./constants";
 import { ORIGIN } from "./world";
-import type { CameraMode, ColorMode, LidarStats } from "./LidarScene";
-
-/** A row of buttons where one is selected. */
-function Toggle<T extends string>({
-  label, options, value, onChange,
-}: {
-  label: string;
-  options: T[];
-  value: T;
-  onChange: (v: T) => void;
-}) {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="text-white/30 hidden sm:inline">{label}</span>
-      <div className="flex border border-white/10">
-        {options.map((o) => (
-          <button
-            key={o}
-            type="button"
-            onClick={() => onChange(o)}
-            className={cn(
-              "px-2 py-1 uppercase transition-colors",
-              o === value ? "bg-[#E8512A] text-black" : "text-white/50 hover:text-white",
-            )}
-          >
-            {o}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
+import type { LidarStats } from "./LidarScene";
 
 export const LidarHUD: React.FC<{
   stats: React.MutableRefObject<LidarStats>;
-  cameraMode: CameraMode;
-  setCameraMode: (m: CameraMode) => void;
-  colorMode: ColorMode;
-  setColorMode: (m: ColorMode) => void;
   onReset: () => void;
-}> = ({ stats, cameraMode, setCameraMode, colorMode, setColorMode, onReset }) => {
+}> = ({ stats, onReset }) => {
   // Copy the live numbers into React state 5 times a second (not 60),
   // so the HUD doesn't slow the 3D scene down.
   const [s, setS] = useState<LidarStats>({ ...stats.current });
@@ -110,23 +75,6 @@ export const LidarHUD: React.FC<{
 
       {/* ── Bottom left: legend ── */}
       <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 text-white/40 bg-black/30 backdrop-blur-sm p-2 border-l border-white/10">
-        {colorMode === "height" ? (
-          <div className="w-28 md:w-40">
-            <div className="mb-1">Elevation</div>
-            <div
-              className="h-1.5 w-full"
-              style={{ background: `linear-gradient(to right, ${HEIGHT_RAMP.join(",")})` }}
-            />
-            <div className="flex justify-between mt-1 text-white/30">
-              <span>Ground</span>
-              <span>+{HEIGHT_MAX} m</span>
-            </div>
-            <div className="flex items-center gap-2 mt-1">
-              <span className="block w-1.5 h-1.5 rounded-full" style={{ background: BLOSSOM[0] }} />
-              Cherry blossom
-            </div>
-          </div>
-        ) : (
           <div className="leading-[1.9] grid grid-cols-2 gap-x-4">
             {Object.entries(KIND_COLORS).map(([name, color]) => (
               <div key={name} className="flex items-center gap-2">
@@ -135,13 +83,10 @@ export const LidarHUD: React.FC<{
               </div>
             ))}
           </div>
-        )}
       </div>
 
       {/* ── Bottom right: controls ── */}
       <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 flex flex-col items-end gap-2 pointer-events-auto bg-black/40 backdrop-blur-sm p-2">
-        <Toggle label="View" options={["chase", "orbit", "top"] as CameraMode[]} value={cameraMode} onChange={setCameraMode} />
-        <Toggle label="Color" options={["height", "class"] as ColorMode[]} value={colorMode} onChange={setColorMode} />
         <button
           type="button"
           onClick={onReset}

@@ -432,6 +432,8 @@ export const LidarScene: React.FC<{
       <OrbitControls
         ref={controlsRef}
         enabled={cameraMode === "orbit"}
+        autoRotate
+        autoRotateSpeed={0.4}
         enableDamping
         dampingFactor={0.08}
         enablePan={false}

@@ -8,8 +8,9 @@ import { LidarScene, type CameraMode, type ColorMode, type LidarStats } from "./
 import { LidarHUD } from "./parts/LidarHUD";
 
 export default function PointCloudCanvas() {
-  const [cameraMode, setCameraMode] = useState<CameraMode>("chase");
-  const [colorMode, setColorMode] = useState<ColorMode>("height");
+  // The sim always uses the orbit camera and class colours
+  const cameraMode: CameraMode = "orbit";
+  const colorMode: ColorMode = "class";
   const [resetKey, setResetKey] = useState(0);
 
   // The scene writes live numbers here; the HUD reads them
@@ -32,7 +33,7 @@ export default function PointCloudCanvas() {
     <div ref={wrapperRef} className="relative w-full h-full" style={{ background: BG }}>
       <Canvas
         frameloop={onScreen ? "always" : "never"}
-        camera={{ position: [0, 40, -45], fov: 55, near: 0.1, far: 200 }}
+        camera={{ position: [-30, 28, 22], fov: 55, near: 0.1, far: 200 }}
         dpr={typeof window !== "undefined" ? Math.min(window.devicePixelRatio, IS_MOBILE ? 1 : 2) : 1}
         gl={{ antialias: true, powerPreference: "high-performance" }}
         aria-label="Simulated rover driving a loop while its spinning LiDAR builds a 3D point cloud map"
@@ -40,14 +41,7 @@ export default function PointCloudCanvas() {
         <LidarScene stats={stats} cameraMode={cameraMode} colorMode={colorMode} resetKey={resetKey} />
       </Canvas>
 
-      <LidarHUD
-        stats={stats}
-        cameraMode={cameraMode}
-        setCameraMode={setCameraMode}
-        colorMode={colorMode}
-        setColorMode={setColorMode}
-        onReset={() => setResetKey((k) => k + 1)}
-      />
+      <LidarHUD stats={stats} onReset={() => setResetKey((k) => k + 1)} />
     </div>
   );
 }
