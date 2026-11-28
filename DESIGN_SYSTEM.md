@@ -1,6 +1,6 @@
 # ROAM — Design System & Engineering Aesthetics Manual
 
-This manual provides an in-depth breakdown of the design architecture, typography, color palettes, interactive physics, and environmental overlays that constitute the **ROAM (Robotics Operation for Autonomous Mapping)** high-fidelity web portal. 
+This manual provides an in-depth breakdown of the design architecture, typography, color palettes, interactive physics, and environmental overlays that constitute the **ROAM (Robotics Operation and Autonomous Mapping)** high-fidelity web portal. 
 
 Emulating an industrial **"Mission Control"** and **"Engineering Intelligence"** theme, the interface translates high-precision physical robotics engineering into a state-of-the-art digital experience.
 

@@ -1,6 +1,6 @@
 # Schulich ROAM
 
-> ROAM (Robotics Operation for Autonomous Mapping) is a student robotics club at the Schulich School of Engineering, University of Calgary (Calgary, Alberta, Canada). The club is building ATLAS-1, an autonomous rover for LiDAR mapping and 3D digital-twin generation.
+> ROAM (Robotics Operation and Autonomous Mapping) is a student robotics club at the Schulich School of Engineering, University of Calgary (Calgary, Alberta, Canada). The club is building ATLAS-1, an autonomous rover for LiDAR mapping and 3D digital-twin generation.
 
 Not to be confused with Roam Research, Roam Robotics, or other companies named Roam.
 

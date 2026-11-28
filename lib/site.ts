@@ -3,21 +3,20 @@ export const SITE_URL = "https://schulichroam.com";
 
 export const SITE_NAME = "Schulich ROAM";
 export const SITE_SHORT_NAME = "ROAM";
-export const SITE_FULL_NAME = "Robotics Operation for Autonomous Mapping";
+export const SITE_FULL_NAME = "Robotics Operation and Autonomous Mapping";
 
 /** Names the club is known or searched by. */
 export const SITE_ALTERNATE_NAMES = [
   "ROAM",
   "ROAM Robotics Club",
   "ROAM UCalgary",
-  "Robotics Operation for Autonomous Mapping",
   "Robotics Operation and Autonomous Mapping",
   "schulichroam",
 ];
 
 /** One-sentence factual description reused in metadata, JSON-LD and llms.txt. */
 export const SITE_DESCRIPTION =
-  "ROAM (Robotics Operation for Autonomous Mapping) is a student robotics club at the Schulich School of Engineering, University of Calgary, building an autonomous LiDAR mapping rover.";
+  "ROAM (Robotics Operation and Autonomous Mapping) is a student robotics club at the Schulich School of Engineering, University of Calgary, building an autonomous LiDAR mapping rover.";
 
 export const ORG = {
   institution: {

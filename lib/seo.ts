@@ -14,7 +14,7 @@ import { SPONSORS } from "@/components/sponsors/sponsors.data";
 
 export const HOME_TITLE = `${SITE_NAME} | UCalgary Robotics & Autonomous Mapping Club`;
 export const HOME_DESCRIPTION =
-  "ROAM (Robotics Operation for Autonomous Mapping) is a University of Calgary student robotics club at Schulich, building an autonomous LiDAR mapping rover.";
+  "ROAM (Robotics Operation and Autonomous Mapping) is a University of Calgary student robotics club at Schulich, building an autonomous LiDAR mapping rover.";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;

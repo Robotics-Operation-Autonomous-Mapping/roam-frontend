@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "ROAM Robotics Calgary",
     "ROAM UCalgary",
     "ROAM University of Calgary",
-    "Robotics Operation for Autonomous Mapping",
+    "Robotics Operation and Autonomous Mapping",
     "UCalgary Robotics",
     "UCalgary robotics club",
     "University of Calgary robotics club",

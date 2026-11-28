@@ -38,7 +38,7 @@ function svg({ eyebrow, lines }) {
   <rect width="${W}" height="${H}" fill="#0A0A0B"/>
   <rect width="${W}" height="10" fill="#E8512A"/>
   <text x="196" y="118" font-family="${font}" font-size="44" font-weight="700" letter-spacing="2" fill="#F5ECD7">SCHULICH ROAM</text>
-  <text x="196" y="154" font-family="${font}" font-size="21" letter-spacing="3" fill="#E8512A">ROBOTICS OPERATION FOR AUTONOMOUS MAPPING</text>
+  <text x="196" y="154" font-family="${font}" font-size="21" letter-spacing="3" fill="#E8512A">ROBOTICS Operation and Autonomous MAPPING</text>
   <text x="72" y="${titleY - 70}" font-family="${font}" font-size="24" letter-spacing="4" fill="#E8512A">${esc(eyebrow.toUpperCase())}</text>
   ${title}
   <text x="72" y="${H - 52}" font-family="${font}" font-size="24" fill="#F5ECD7" fill-opacity="0.6">Schulich School of Engineering · University of Calgary · schulichroam.com</text>

@@ -34,7 +34,7 @@ export const AboutSection = () => {
             BUILT BY BUILDERS
           </h2>
           <p className="font-sans text-lg text-cream/80 mb-12 max-w-xl leading-relaxed">
-            ROAM (Robotics Operation for Autonomous Mapping) is a newly founded
+            ROAM (Robotics Operation and Autonomous Mapping) is a newly founded
             student robotics club at the Schulich School of Engineering,
             University of Calgary, driven by curiosity, innovation, and
             hands-on engineering. Our mission is to bring
