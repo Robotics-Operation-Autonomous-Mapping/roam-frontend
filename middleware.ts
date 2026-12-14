@@ -8,9 +8,14 @@ export default clerkMiddleware(async (auth, req) => {
   }
 });
 
+// Public pages must stay out of this matcher: with no session cookie (e.g. Googlebot),
+// Clerk answers with a handshake redirect whose response carries `x-robots-tag: noindex`.
 export const config = {
   matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/admin/:path*",
+    "/portal/:path*",
+    "/sign-in/:path*",
+    "/sign-up/:path*",
     "/(api|trpc)(.*)",
     "/__clerk/:path*",
   ],
